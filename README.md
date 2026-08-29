@@ -52,6 +52,12 @@ lib/healthcheck.js           pings healthchecks.io (or compatible); no-op if HEA
    ```
    0 3 * * * cd /path/to/auto-bot && /usr/bin/node --env-file=.env backup.js >> /var/log/auto-bot-backup.log 2>&1
    ```
+6. Install log rotation so `/var/log/auto-bot-backup.log` doesn't grow
+   unbounded — the system's cron-driven `logrotate` picks this up
+   automatically, no service to restart:
+   ```
+   cp deploy/auto-bot.logrotate /etc/logrotate.d/auto-bot
+   ```
 
 ## Monitoring
 
